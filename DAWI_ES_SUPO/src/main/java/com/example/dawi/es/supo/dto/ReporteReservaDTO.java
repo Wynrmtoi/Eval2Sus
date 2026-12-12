@@ -3,11 +3,6 @@ package com.example.dawi.es.supo.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * Pregunta 03: fila del reporte de atenciones/reservas.
- * Muestra numero, fecha, cliente, destino (= tipo de atencion),
- * precio unitario, cantidad, monto total (= precio x cantidad) y estado.
- */
 public class ReporteReservaDTO {
 
     private Integer numReserva;

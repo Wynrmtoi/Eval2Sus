@@ -20,15 +20,6 @@ public class ReporteController {
     @Autowired
     private ReservaService reservaService;
 
-    /**
-     * Pregunta 03: Reporte por fecha de reserva y/o nombre del cliente.
-     * GET /reportes?fch_reserva=2024-01-15
-     * GET /reportes?nom_cliente=Juan
-     * GET /reportes?fch_reserva=2024-01-15&nom_cliente=Juan
-     *
-     * 200 = hay resultados | 400 = sin criterios o fecha invalida | 404 = sin coincidencias
-     * 500 = error inesperado.
-     */
     @GetMapping
     public ResponseEntity<?> generarReportePorFecha(@RequestParam(value = "fch_reserva", required = false) String fchReserva,
                                                      @RequestParam(value = "nom_cliente", required = false) String nomCliente) {
@@ -60,7 +51,6 @@ public class ReporteController {
             List<ReporteReservaDTO> reporte = reservaService.generarReporte(
                     fecha, hayCliente ? nomCliente.trim() : null);
 
-            // OJO: Map.of(...) NO admite valores null -> siempre HashMap
             Map<String, Object> criterios = new HashMap<>();
             criterios.put("fch_reserva", hayFechaTexto ? fchReserva.trim() : null);
             criterios.put("nom_cliente", hayCliente ? nomCliente.trim() : null);

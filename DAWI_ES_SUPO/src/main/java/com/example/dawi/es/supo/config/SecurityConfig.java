@@ -13,21 +13,13 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
-    /**
-     * Pregunta 04: Configuración de seguridad
-     * - SOLO el servicio POST /reservas requiere autenticación (Basic Auth)
-     * - Los demás servicios GET (listarReservas, obtenerReservaPorId, reportes) son públicos
-     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                // SOLO el registro (POST /reservas) requiere autenticacion
                 .requestMatchers(HttpMethod.POST, "/reservas").authenticated()
-                // Preflight CORS siempre libre
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                // Todos los demas servicios son publicos
                 .requestMatchers(HttpMethod.GET, "/reservas").permitAll()
                 .requestMatchers(HttpMethod.GET, "/reservas/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/reportes").permitAll()
@@ -43,10 +35,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /**
-     * Usuario en memoria para Basic Auth
-     * Usuario: dawi_user / Contraseña: secret123
-     */
     @Bean
     public UserDetailsService userDetailsService() {
         UserDetails user = User.withUsername("dawi_user")

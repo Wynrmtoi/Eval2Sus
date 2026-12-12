@@ -21,10 +21,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Pruebas de integracion (Preguntas 02, 03 y 04) con H2 en memoria.
- * NO requieren MySQL. Ejecutar con:  mvn test
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 class DAWI_ES_SUPOTests {
@@ -67,8 +63,6 @@ class DAWI_ES_SUPOTests {
         idReserva1 = r.getNumReserva();
     }
 
-    // ---------- Pregunta 02 ----------
-
     @Test
     void listarReservas_retorna200_conMensaje() throws Exception {
         mockMvc.perform(get("/reservas"))
@@ -93,7 +87,7 @@ class DAWI_ES_SUPOTests {
     }
 
     @Test
-    void registrar_sinAuth_retorna401_pregunta04() throws Exception {
+    void registrar_sinAuth_retorna401() throws Exception {
         mockMvc.perform(post("/reservas")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"fchReserva\":\"2024-05-15\",\"nomCliente\":\"Ana Torres\","
@@ -131,8 +125,6 @@ class DAWI_ES_SUPOTests {
                         .content("{\"fchReserva\":\"2024-05-15\",\"idDestino\":" + idDestino1 + ",\"cantidad\":2}"))
                 .andExpect(status().isBadRequest());
     }
-    // ---------- Pregunta 03 ----------
-
     @Test
     void reporte_porFecha_retorna200_conMontoTotal() throws Exception {
         mockMvc.perform(get("/reportes").param("fch_reserva", "2024-01-15"))
@@ -167,8 +159,6 @@ class DAWI_ES_SUPOTests {
         mockMvc.perform(get("/reportes").param("fch_reserva", "2020-01-01"))
                 .andExpect(status().isNotFound());
     }
-
-    // ---------- Pregunta 04: GET publicos sin autenticacion ----------
 
     @Test
     void getSinAuth_retorna200_noRequiereLogin() throws Exception {

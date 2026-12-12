@@ -26,7 +26,6 @@ public class Reserva {
     @Column(name = "cantidad", nullable = false)
     private Integer cantidad;
 
-    // Campo adicional requerido para reportes (Pregunta 03) y control de la reserva
     @Column(name = "estado", length = 20, nullable = false)
     private String estado = "PENDIENTE";
 

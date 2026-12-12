@@ -18,10 +18,6 @@ public interface ReservaRepository extends JpaRepository<Reserva, Integer> {
     List<Reserva> findByFchReservaAndNomCliente(LocalDate fecha, String nomCliente);
     List<Reserva> findByNomClienteContaining(String nombreCliente);
 
-    // Consultas nativas para reporte (Pregunta 03)
-    // Se hace JOIN con destino para obtener nom_destino y pre_destino.
-    // OJO: en SQL nativo el patron LIKE debe usar CONCAT('%', :param, '%').
-    // La forma "LIKE %:nombre%" es sintaxis de JPQL y falla en MySQL/H2.
     @Query(value = """
         SELECT r.num_reserva, r.fch_reserva, r.nom_cliente,
                d.nom_destino, d.pre_destino, r.cantidad, r.estado

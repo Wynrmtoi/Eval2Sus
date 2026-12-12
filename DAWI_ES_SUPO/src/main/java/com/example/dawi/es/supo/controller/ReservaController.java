@@ -20,11 +20,6 @@ public class ReservaController {
     @Autowired
     private ReservaService reservaService;
 
-    /**
-     * Pregunta 02: Listar todas las reservas - GET /reservas
-     * Respuesta unificada: { message, status, data } con 200 siempre
-     * (lista vacia es una respuesta valida; el 204 NO lleva body).
-     */
     @GetMapping
     public ResponseEntity<?> listarReservas() {
         try {
@@ -46,10 +41,6 @@ public class ReservaController {
         }
     }
 
-    /**
-     * Pregunta 02: Obtener reserva por ID - GET /reservas/{numReserva}
-     * 200 si existe - 404 si no existe.
-     */
     @GetMapping("/{numReserva}")
     public ResponseEntity<?> obtenerReservaPorId(@PathVariable Integer numReserva) {
         try {
@@ -76,14 +67,9 @@ public class ReservaController {
         }
     }
 
-    /**
-     * Pregunta 02: Registrar nueva reserva
-     * POST /reservas
-     */
     @PostMapping
     public ResponseEntity<?> registrarReserva(@RequestBody Reserva reserva) {
         try {
-            // Validaciones básicas
             if (reserva.getNomCliente() == null || reserva.getNomCliente().isEmpty()) {
                 Map<String, Object> response = new HashMap<>();
                 response.put("message", "El nombre del cliente es obligatorio");

@@ -32,11 +32,9 @@ public class ReservaService {
     }
 
     public Reserva registrarReserva(Reserva reserva) {
-        // Buscar el destino para validar y obtener precio
         Destino destino = destinoRepository.findById(reserva.getIdDestino())
                 .orElseThrow(() -> new RuntimeException("Destino no encontrado con id: " + reserva.getIdDestino()));
 
-        // Estado por defecto si el cliente no lo envia (columna NOT NULL)
         if (reserva.getEstado() == null || reserva.getEstado().isBlank()) {
             reserva.setEstado("PENDIENTE");
         }
@@ -44,7 +42,6 @@ public class ReservaService {
         return reservaRepository.save(reserva);
     }
 
-    // Metodo para reporte (Pregunta 03): filtrar por fecha y/o nombre de cliente
     public List<ReporteReservaDTO> generarReporte(LocalDate fecha, String nombreCliente) {
         boolean hayFecha = fecha != null;
         boolean hayCliente = nombreCliente != null && !nombreCliente.isBlank();
@@ -67,26 +64,21 @@ public class ReservaService {
             dto.setNumReserva(toInteger(obj[0]));
             dto.setFchReserva(toLocalDate(obj[1]));
             dto.setNomCliente(toString(obj[2]));
-            dto.setNomDestino(toString(obj[3]));              // destino = tipo de atencion
-            dto.setPreDestino(toBigDecimal(obj[4]));          // precio del destino
+            dto.setNomDestino(toString(obj[3]));
+            dto.setPreDestino(toBigDecimal(obj[4]));
 
             Integer cantidad = toInteger(obj[5]);
             dto.setCantidad(cantidad);
 
             BigDecimal precio = toBigDecimal(obj[4]);
             BigDecimal cant = (cantidad != null) ? BigDecimal.valueOf(cantidad.longValue()) : BigDecimal.ZERO;
-            dto.setMontoTotal(precio.multiply(cant));          // monto total = precio x cantidad
+            dto.setMontoTotal(precio.multiply(cant));
 
             dto.setEstado(toString(obj[6]));
             return dto;
         }).collect(Collectors.toList());
     }
 
-    /**
-     * Las consultas nativas devuelven tipos del driver JDBC (java.sql.Date,
-     * Integer/Long segun el motor, BigDecimal, etc.). Se convierten de forma
-     * defensiva para que el mismo codigo funcione en MySQL y en H2 (tests).
-     */
     private static LocalDate toLocalDate(Object value) {
         if (value == null) {
             return null;
