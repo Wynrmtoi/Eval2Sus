@@ -1,0 +1,10 @@
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/entity/Destino.java
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/config/SecurityConfig.java
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/dto/ReporteReservaDTO.java
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/repository/ReservaRepository.java
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/entity/Reserva.java
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/DawiEsSupoApplication.java
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/controller/ReporteController.java
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/service/ReservaService.java
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/repository/DestinoRepository.java
+/workspaces/Eval2Sus/DAWI_ES_SUPO/src/main/java/com/example/dawi/es/supo/controller/ReservaController.java
